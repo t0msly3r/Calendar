@@ -10,101 +10,94 @@
 <body>
     <header>
         <h1>Horario</h1>
+        <button id="add-event-btn">Añadir Evento</button>
     </header>
     <main>
-        <section id="schedule">
-        <div class="grid">
-            <div class="empty"></div>
-            <div class="day">Lunes</div>
-            <div class="day">Martes</div>
-            <div class="day">Miércoles</div>
-            <div class="day">Jueves</div>
-            <div class="day">Viernes</div>
-            <div class="day">Sábado</div>
-            <div class="day">Domingo</div>
+<section id="schedule">
+    <div class="grid">
+        <div class="empty"></div>
+        <div class="day">Lunes</div>
+        <div class="day">Martes</div>
+        <div class="day">Miércoles</div>
+        <div class="day">Jueves</div>
+        <div class="day">Viernes</div>
+        <div class="day">Sábado</div>
+        <div class="day">Domingo</div>
 
-            <div class="hour">00:00</div>
-            <div class="hour">01:00</div>
-            <div class="hour">02:00</div>
-            <div class="hour">03:00</div>
-            <div class="hour">04:00</div>
-            <div class="hour">05:00</div>
-            <div class="hour">06:00</div>
-            <div class="hour">07:00</div>
-            <div class="hour">08:00</div>
-            <div class="hour">09:00</div>
-            <div class="hour">10:00</div>
-            <div class="hour">11:00</div>
-            <div class="hour">12:00</div>
-            <div class="hour">13:00</div>
-            <div class="hour">14:00</div>
-            <div class="hour">15:00</div>
-            <div class="hour">16:00</div>
-            <div class="hour">17:00</div>
-            <div class="hour">18:00</div>
-            <div class="hour">19:00</div>
-            <div class="hour">20:00</div>
-            <div class="hour">21:00</div>
-            <div class="hour">22:00</div>
-            <div class="hour">23:00</div>
+        <div class="hour">00:00</div>
+        <div class="hour">01:00</div>
+        <div class="hour">02:00</div>
+        <div class="hour">03:00</div>
+        <div class="hour">04:00</div>
+        <div class="hour">05:00</div>
+        <div class="hour">06:00</div>
+        <div class="hour">07:00</div>
+        <div class="hour">08:00</div>
+        <div class="hour">09:00</div>
+        <div class="hour">10:00</div>
+        <div class="hour">11:00</div>
+        <div class="hour">12:00</div>
+        <div class="hour">13:00</div>
+        <div class="hour">14:00</div>
+        <div class="hour">15:00</div>
+        <div class="hour">16:00</div>
+        <div class="hour">17:00</div>
+        <div class="hour">18:00</div>
+        <div class="hour">19:00</div>
+        <div class="hour">20:00</div>
+        <div class="hour">21:00</div>
+        <div class="hour">22:00</div>
+        <div class="hour">23:00</div>
 
-            <div class="columna-dia" style="grid-column: 2;"></div>
-            <div class="columna-dia" style="grid-column: 3;"></div>
-            <div class="columna-dia" style="grid-column: 4;"></div>
-            <div class="columna-dia" style="grid-column: 5;"></div>
-            <div class="columna-dia" style="grid-column: 6;"></div>
-            <div class="columna-dia" style="grid-column: 7;"></div>
-            <div class="columna-dia" style="grid-column: 8;"></div>
-
-            <div class="fila-hora" style="grid-row: 2;"></div>
-            <div class="fila-hora" style="grid-row: 3;"></div>
-            <div class="fila-hora" style="grid-row: 4;"></div>
-            <div class="fila-hora" style="grid-row: 5;"></div>
-            <div class="fila-hora" style="grid-row: 6;"></div>
-            <div class="fila-hora" style="grid-row: 7;"></div>
-            <div class="fila-hora" style="grid-row: 8;"></div>
-            <div class="fila-hora" style="grid-row: 9;"></div>
-            <div class="fila-hora" style="grid-row: 10;"></div>
-            <div class="fila-hora" style="grid-row: 11;"></div>
-            <div class="fila-hora" style="grid-row: 12;"></div>
-            <div class="fila-hora" style="grid-row: 13;"></div>
-            <div class="fila-hora" style="grid-row: 14;"></div>
-            <div class="fila-hora" style="grid-row: 15;"></div>
-            <div class="fila-hora"  style="grid-row: 16;"></div>
-            <div class="fila-hora" style="grid-row: 17;"></div>
-            <div class="fila-hora" style="grid-row: 18;"></div>
-            <div class="fila-hora" style="grid-row: 19;"></div>
-            <div class="fila-hora" style="grid-row: 20;"></div>
-            <div class="fila-hora" style="grid-row: 21;"></div>
-            <div class="fila-hora" style="grid-row: 22;"></div>
-            <div class="fila-hora" style="grid-row: 23;"></div>
-            <div class="fila-hora" style="grid-row: 24;"></div>
-        </div>
-        </section>
+        <div class="columna-dia" style="grid-column: 2;"></div>
+        <div class="columna-dia" style="grid-column: 3;"></div>
+        <div class="columna-dia" style="grid-column: 4;"></div>
+        <div class="columna-dia" style="grid-column: 5;"></div>
+        <div class="columna-dia" style="grid-column: 6;"></div>
+        <div class="columna-dia" style="grid-column: 7;"></div>
+        <div class="columna-dia" style="grid-column: 8;"></div>
+    </div>
+</section>
     </main>
 </body>
 <div id="event-modal" class="modal">
     <div class="modal-content">
         <span class="close">&times;</span>
-        <h2>Evento</h2>
+        <h2>Añadir Evento</h2>
         <form id="event-form">
-            <label for="day">Día:</label>
+            <label for="title">Título del evento:</label>
+            <input type="text" id="title" name="title" required placeholder="Ej: Reunión de trabajo">
+
+            <label for="day">Día de la semana:</label>
             <select id="day" name="day" required>
-                <option value="1">Lunes</option>
-                <option value="2">Martes</option>
-                <option value="3">Miércoles</option>
-                <option value="4">Jueves</option>
-                <option value="5">Viernes</option>
-                <option value="6">Sábado</option>
-                <option value="7">Domingo</option>
+                <option value="">Selecciona un día</option>
+                <option value="2">Lunes</option>
+                <option value="3">Martes</option>
+                <option value="4">Miércoles</option>
+                <option value="5">Jueves</option>
+                <option value="6">Viernes</option>
+                <option value="7">Sábado</option>
+                <option value="8">Domingo</option>
             </select>
-            <label for="title">Título:</label>
-            <input type="text" id="title" name="title" required>
-            <label for="start">Inicio:</label>
-            <input type="datetime-local" id="start" name="start" required>
-            <label for="end">Fin:</label>
-            <input type="datetime-local" id="end" name="end" required>
-            <button type="submit">Guardar</button>
+
+            <label for="start-time">Hora de inicio:</label>
+            <input type="time" id="start-time" name="start-time" required>
+
+            <label for="end-time">Hora de fin:</label>
+            <input type="time" id="end-time" name="end-time" required>
+
+            <label for="color">Color del evento:</label>
+            <select id="color" name="color">
+                <option value="#4caf50">Verde</option>
+                <option value="#2196f3">Azul</option>
+                <option value="#ff9800">Naranja</option>
+                <option value="#f44336">Rojo</option>
+                <option value="#9c27b0">Morado</option>
+                <option value="#607d8b">Gris azulado</option>
+            </select>
+
+            <button type="submit">Guardar Evento</button>
         </form>
     </div>
+</div>
 </html>
