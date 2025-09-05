@@ -1,35 +1,33 @@
-let eventos = [
-    {
-        titulo: "Reunión de equipo",
-        dia: 2,
-        inicio: "10:00",
-        fin: "11:30",
-        color: "#4caf50"
-    },
-    {
-        titulo: "Clase de inglés",
-        dia: 4,
-        inicio: "14:00",
-        fin: "15:30",
-        color: "#2196f3"
-    }
-];
+let eventos = [];
 
 function timeToRow(hora) {
     const [h, m] = hora.split(":").map(Number);
-    return h * 4 + (m / 15) + 2; 
-    // +2 porque grid-row=2 empieza en 00:00
+    // Cada hora tiene 4 intervalos de 15 minutos, empezando en la fila 2
+    return h * 4 + (m / 15) + 2;
 }
 
 function renderEvento(e) {
     const div = document.createElement("div");
     div.className = "evento";
-    div.textContent = e.titulo;
 
+    const titulo = document.createElement("div");
+    titulo.className = "evento-titulo";
+    titulo.textContent = e.titulo;
+    div.appendChild(titulo);
+
+    // Añadir descripción si existe y no está vacía
+    if (e.descripcion && e.descripcion.trim()) {
+        const descripcion = document.createElement("div");
+        descripcion.className = "evento-descripcion";
+        descripcion.textContent = e.descripcion;
+        div.appendChild(descripcion);
+    }
+
+    // Calcular filas de inicio y fin
     const startRow = timeToRow(e.inicio);
     const endRow = timeToRow(e.fin);
 
-    div.style.gridColumn = e.dia; // día (2..8)
+    div.style.gridColumn = e.dia;
     div.style.gridRow = `${startRow} / ${endRow}`;
     div.style.background = e.color || "#4caf50";
 
@@ -40,9 +38,13 @@ function renderAllEvents() {
     // Limpiar eventos existentes
     const existingEvents = document.querySelectorAll('.evento');
     existingEvents.forEach(event => event.remove());
-    
-    // Renderizar todos los eventos
+
     eventos.forEach(renderEvento);
+}
+
+function isValidTimeInterval(time) {
+    const [hours, minutes] = time.split(':').map(Number);
+    return [0, 15, 30, 45].includes(minutes);
 }
 
 // Crear las filas de horas dinámicamente
@@ -54,7 +56,6 @@ for (let i = 2; i <= 97; i++) {
     grid.appendChild(fila);
 }
 
-// Modal functionality
 const modal = document.getElementById("event-modal");
 const addEventBtn = document.getElementById("add-event-btn");
 const closeBtn = document.getElementsByClassName("close")[0];
@@ -84,6 +85,7 @@ eventForm.addEventListener("submit", (e) => {
     e.preventDefault();
     
     const title = document.getElementById("title").value;
+    const description = document.getElementById("description").value;
     const day = parseInt(document.getElementById("day").value);
     const startTime = document.getElementById("start-time").value;
     const endTime = document.getElementById("end-time").value;
@@ -95,21 +97,23 @@ eventForm.addEventListener("submit", (e) => {
         return;
     }
 
+    if (!isValidTimeInterval(startTime) || !isValidTimeInterval(endTime)) {
+    alert("Las horas deben ser en intervalos de 15 minutos (:00, :15, :30, :45)");
+    return;
+    }
+
     // Crear nuevo evento
     const newEvent = {
         titulo: title,
+        descripcion: description,
         dia: day,
         inicio: startTime,
         fin: endTime,
         color: color
     };
-
-    // Añadir a la lista de eventos
     eventos.push(newEvent);
-    
     // Re-renderizar todos los eventos
     renderAllEvents();
-    
     // Cerrar modal y resetear formulario
     modal.style.display = "none";
     eventForm.reset();
@@ -117,5 +121,4 @@ eventForm.addEventListener("submit", (e) => {
     console.log("Evento añadido:", newEvent);
 });
 
-// Renderizar eventos iniciales
 renderAllEvents();

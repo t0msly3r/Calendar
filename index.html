@@ -68,6 +68,9 @@
             <label for="title">Título del evento:</label>
             <input type="text" id="title" name="title" required placeholder="Ej: Reunión de trabajo">
 
+            <label for="description">Descripción (opcional):</label>
+            <textarea id="description" name="description" placeholder="Descripción del evento..." rows="3"></textarea>
+
             <label for="day">Día de la semana:</label>
             <select id="day" name="day" required>
                 <option value="">Selecciona un día</option>
@@ -81,10 +84,10 @@
             </select>
 
             <label for="start-time">Hora de inicio:</label>
-            <input type="time" id="start-time" name="start-time" required>
+            <input type="time" id="start-time" name="start-time" step="900" required>
 
             <label for="end-time">Hora de fin:</label>
-            <input type="time" id="end-time" name="end-time" required>
+            <input type="time" id="end-time" name="end-time" step="900" required>
 
             <label for="color">Color del evento:</label>
             <select id="color" name="color">
